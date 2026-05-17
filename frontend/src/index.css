@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f8f3eb;
+  color: #292524;
+  font-family:
+    "Inter",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background: #1c1917;
+  color: #e7e5e4;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::selection {
+  background: rgba(196, 107, 56, 0.22);
+  color: #1c1917;
+}
+
+.dark ::selection {
+  background: rgba(232, 146, 92, 0.3);
+  color: #e7e5e4;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-gradient-page {
+    background: radial-gradient(circle at top, rgba(243, 176, 115, 0.22), transparent 30%),
+      linear-gradient(180deg, #f9f6f1 0%, #f5efe6 44%, #f8f3eb 100%);
+  }
+  .dark .bg-gradient-page {
+    background: radial-gradient(circle at top, rgba(232, 146, 92, 0.08), transparent 30%),
+      linear-gradient(180deg, #1c1917 0%, #231f1d 44%, #1c1917 100%);
+  }
+}

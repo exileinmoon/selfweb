@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      String   @default("VISITOR")
+  createdAt DateTime @default(now())
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  title     String
+  summary   String
+  stack     String   @default("[]")
+  outcome   String
+  linkLabel String   @default("查看详情")
+  linkHref  String   @default("#")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LogEntry {
+  id        Int      @id @default(autoincrement())
+  title     String
+  category  String
+  date      DateTime
+  summary   String
+  tags      String   @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  content   String
+  role      String   @default("访客")
+  createdAt DateTime @default(now())
+}
+
+model KnowledgeEntry {
+  id        Int      @id @default(autoincrement())
+  keywords  String   @default("[]")
+  answer    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String   @default("")
+  email     String   @default("")
+  avatar    String   @default("")
+  title     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Education {
+  id         Int      @id @default(autoincrement())
+  schoolName String
+  major      String
+  schoolLogo String   @default("")
+  content    String   @default("[]")
+  startYear  Int
+  endYear    Int
+  degree     String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Skill {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String
+  description String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DocumentIndex {
+  id         Int      @id @default(autoincrement())
+  sourceType String
+  sourceId   Int
+  content    String
+  createdAt  DateTime @default(now())
+
+  @@unique([sourceType, sourceId])
+}
+
+model SocialLink {
+  id        Int      @id @default(autoincrement())
+  label     String
+  url       String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteConfig {
+  id                   Int      @id @default(autoincrement())
+  heroBadge            String   @default("展示你是谁，也展示你如何思考与输出")
+  heroTitle            String   @default("一个更轻、更干净的个人网站首页")
+  heroDescription      String   @default("首页只保留真正需要给访客看的内容：你的定位、代表项目、技术日志、留言互动和 AI 咨询入口。")
+  primaryActionLabel   String   @default("查看项目")
+  primaryActionHref    String   @default("#projects")
+  secondaryActionLabel String   @default("体验站内 AI")
+  secondaryActionHref  String   @default("#assistant")
+  heroHighlights       String   @default("[]")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model WorkExperience {
+  id          Int      @id @default(autoincrement())
+  companyName String
+  position    String
+  companyLogo String   @default("")
+  content     String   @default("[]")
+  startYear   Int
+  endYear     Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
